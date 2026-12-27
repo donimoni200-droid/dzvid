@@ -1,0 +1,26 @@
+# DzVid reverse proxy — automatic HTTPS via Let's Encrypt.
+# Replace dzvid.dz with your real domain (must point at this VPS).
+
+dzvid.dz {
+	encode zstd gzip
+
+	# Small uploads hardening
+	request_body {
+		max_size 10MB
+	}
+
+	# Static assets are cached by the browser.
+	@static {
+		path /_next/static/*
+	}
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy app:3000
+}
+
+# Staging variant: comment the block above and use this for testing
+# (self-signed certificates, no Let's Encrypt):
+# dzvid.dz {
+# 	tls internal
+# 	reverse_proxy app:3000
+# }

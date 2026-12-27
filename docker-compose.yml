@@ -1,0 +1,111 @@
+# ─── DzVid full stack ────────────────────────────────────────────────────────
+# Development:  docker compose up -d db
+# Production:   docker compose --profile production up -d --build
+#               (app + worker + db + Caddy with automatic HTTPS)
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dzvid-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dzvid
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dzvid}
+      POSTGRES_DB: dzvid
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dzvid -d dzvid"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dzvid-app
+    profiles: ["production"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://dzvid:${DB_PASSWORD:-dzvid}@db:5432/dzvid?schema=public
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env}
+      APP_URL: ${APP_URL:?set APP_URL in .env}
+      CHARGILY_MODE: ${CHARGILY_MODE:-test}
+      CHARGILY_SECRET_KEY: ${CHARGILY_SECRET_KEY:-}
+      CHARGILY_PUBLIC_KEY: ${CHARGILY_PUBLIC_KEY:-}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET: ${R2_BUCKET:-dzvid-media}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-DzVid <no-reply@dzvid.example>}
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET in .env}
+    expose:
+      - "3000"
+    # Local media storage volume (dev fallback when R2 is not configured).
+    volumes:
+      - appstorage:/app/.storage
+    command: >
+      sh -c "npx prisma migrate deploy &&
+             (npx tsx prisma/seed.ts || true) &&
+             node server.js"
+
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    container_name: dzvid-worker
+    profiles: ["production"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://dzvid:${DB_PASSWORD:-dzvid}@db:5432/dzvid?schema=public
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET: ${R2_BUCKET:-dzvid-media}
+      FFMPEG_PATH: /usr/bin/ffmpeg
+    volumes:
+      - appstorage:/app/.storage
+
+  cron:
+    image: curlimages/curl:latest
+    container_name: dzvid-cron
+    profiles: ["production"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      CRON_SECRET: ${CRON_SECRET}
+    entrypoint: >
+      sh -c 'while true; do
+        curl -fsS -H "x-cron-secret: $CRON_SECRET" http://app:3000/api/cron/tick || true;
+        sleep 900;
+      done'
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: dzvid-caddy
+    profiles: ["production"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+
+volumes:
+  dbdata:
+  appstorage:
+  caddydata:
+  caddyconfig:

@@ -1,0 +1,1329 @@
+{
+  "common": {
+    "appName": "DzVid",
+    "language": {
+      "ar": "العربية",
+      "fr": "Français",
+      "en": "English",
+      "switchLanguage": "Changer de langue"
+    },
+    "theme": {
+      "switchToLight": "Passer en mode clair",
+      "switchToDark": "Passer en mode sombre"
+    },
+    "genders": {
+      "MALE": "Homme",
+      "FEMALE": "Femme",
+      "OTHER": "Autre"
+    },
+    "aspectRatios": {
+      "VERTICAL_9_16": "9:16 vertical",
+      "SQUARE_1_1": "1:1 carré",
+      "HORIZONTAL_16_9": "16:9 horizontal"
+    },
+    "niches": {
+      "BEAUTY": "Beauté & soins",
+      "FASHION": "Mode",
+      "HOME": "Maison & déco",
+      "TECH": "Tech & électronique",
+      "FOOD": "Cuisine & food",
+      "HEALTH": "Santé & bien-être",
+      "KIDS": "Enfants & parentalité",
+      "SPORT": "Sport & fitness",
+      "CARS": "Automobile",
+      "EDUCATION": "Éducation",
+      "APPS": "Applis & jeux",
+      "OTHER": "Autre"
+    },
+    "contentTypes": {
+      "TALKING_HEAD": "Face caméra",
+      "UNBOXING": "Unboxing",
+      "VOICEOVER": "Voix off",
+      "TUTORIAL": "Tutoriel",
+      "TESTIMONIAL": "Témoignage",
+      "SKIT": "Sketch"
+    },
+    "creatorLanguages": {
+      "DARIJA": "Darija algérien",
+      "ARABIC": "Arabe standard",
+      "FRENCH": "Français",
+      "KABYLE": "Kabyle",
+      "ENGLISH": "Anglais"
+    }
+  },
+  "nav": {
+    "howItWorks": "Comment ça marche",
+    "pricing": "Tarifs",
+    "faq": "FAQ",
+    "login": "Se connecter",
+    "register": "Créer un compte",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "logout": "Déconnexion",
+    "backToSite": "Site",
+    "notifications": "Notifications",
+    "programsBrowse": "Programmes",
+    "creatorsBrowse": "Créateurs",
+    "leaderboard": "Classement"
+  },
+  "creatorNav": {
+    "dashboard": "Tableau de bord",
+    "findWork": "Trouver du travail",
+    "myOrders": "Mes commandes",
+    "programs": "Mes programmes",
+    "applications": "Candidatures",
+    "wallet": "Portefeuille",
+    "portfolio": "Portfolio",
+    "messages": "Messages",
+    "settings": "Paramètres"
+  },
+  "brandNav": {
+    "dashboard": "Tableau de bord",
+    "briefs": "Briefs",
+    "programs": "Programmes",
+    "orders": "Commandes",
+    "creators": "Créateurs",
+    "messages": "Messages",
+    "settings": "Paramètres"
+  },
+  "adminNav": {
+    "overview": "Vue d'ensemble",
+    "users": "Utilisateurs",
+    "orders": "Commandes",
+    "briefs": "Briefs",
+    "programs": "Programmes",
+    "payouts": "Paiements",
+    "disputes": "Litiges",
+    "ledger": "Grand livre",
+    "settings": "Paramètres",
+    "auditLog": "Journal d'audit"
+  },
+  "footer": {
+    "tagline": "La plateforme algérienne qui relie les marques aux créateurs vidéo — programmes à la performance et commandes protégées, en dinar algérien.",
+    "platform": "Plateforme",
+    "legal": "Légal",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "madeIn": "Fièrement conçu en Algérie",
+    "rights": "© {year} {name} — Tous droits réservés",
+    "paymentsNote": "Paiements en ligne via Chargily Pay — Edahabia & CIB"
+  },
+  "metadata": {
+    "title": "DzVid — Vidéos UGC à la performance par des créateurs algériens",
+    "description": "La plateforme algérienne qui relie les marques aux créateurs de contenu : rejoignez des programmes à la performance, commandez des vidéos UGC et payez en dinar algérien.",
+    "homeTitle": "DzVid — Vidéos UGC à la performance par des créateurs algériens",
+    "homeDescription": "Rejoignez des programmes de marques, gagnez par vente avec votre code promo, ou livrez des vidéos UGC sous protection séquestre — le tout en DZD.",
+    "howTitle": "Comment fonctionne DzVid",
+    "howDescription": "Le guide complet de DzVid : les étapes pour les marques et pour les créateurs de contenu.",
+    "termsTitle": "Conditions d'utilisation",
+    "termsDescription": "Conditions d'utilisation de la plateforme DzVid pour les marques et les créateurs.",
+    "privacyTitle": "Politique de confidentialité",
+    "privacyDescription": "Comment DzVid collecte, utilise et protège vos données."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Plateforme 100 % algérienne — payez en DZD",
+      "title": "La nouvelle façon de faire de la publicité",
+      "subtitle": "Des créateurs algériens rejoignent votre programme et tournent des vidéos UGC pour vos produits. Vous confirmez les ventes réalisées avec leurs codes promo — les créateurs gagnent une commission, vous ne payez que les résultats.",
+      "ctaBrand": "Lancer un programme créateurs",
+      "ctaCreator": "Rejoindre & gagner",
+      "freeNote": "Gratuit · Sans abonnement · Paiement Edahabia ou CIB",
+      "statCreators": "créateurs vérifiés",
+      "statPrograms": "programmes ouverts",
+      "statSales": "ventes confirmées"
+    },
+    "ticker": {
+      "title": "Des créateurs gagnent en ce moment",
+      "sales": "ventes"
+    },
+    "how": {
+      "title": "Comment fonctionne DzVid",
+      "subtitle": "De l'inscription au programme aux gains réels — tout au même endroit.",
+      "step1Title": "Les créateurs rejoignent les marques",
+      "step1Description": "Les créateurs découvrent les marques qu'ils aiment et rejoignent leurs programmes en un clic — avec un code promo personnel immédiat.",
+      "mock1Label": "Programme créateurs",
+      "mock1Brand": "Yasmine Beauty",
+      "mock1Creator": "Amina K.",
+      "mock1Joined": "Rejoint",
+      "step2Title": "Les marques valident les vidéos",
+      "step2Description": "Les créateurs soumettent leurs vidéos depuis leur téléphone. La marque les examine, donne son feedback et valide les meilleures.",
+      "mock2Label": "Soumissions",
+      "mock2Approved": "Validée ✓",
+      "mock2Running": "En publicité",
+      "step3Title": "Gains à la performance",
+      "step3Description": "Chaque vente réalisée avec le code promo d'un créateur est confirmée par la marque — la commission arrive instantanément dans son portefeuille.",
+      "mock3Label": "Gains de la semaine",
+      "mock3Sub": "versement auto vers CCP"
+    },
+    "models": {
+      "title": "Deux façons de travailler ensemble",
+      "subtitle": "Payez à la performance avec des programmes à commission, ou payez à la vidéo avec séquestre intégral.",
+      "programBadge": "Performance",
+      "programTitle": "Programmes à commission",
+      "modelsProgram1": "Définissez une commission par vente (montant fixe ou % de la commande)",
+      "modelsProgram2": "Chaque créateur reçoit un code promo unique",
+      "modelsProgram3": "Vous confirmez les ventes et la plateforme paie automatiquement",
+      "modelsProgram4": "Échantillons de produits expédiés aux créateurs du programme",
+      "programCta": "Parcourir les programmes",
+      "escrowBadge": "Montant fixe",
+      "escrowTitle": "Commandes vidéo protégées",
+      "modelsEscrow1": "Publiez un brief ou recrutez un créateur directement",
+      "modelsEscrow2": "Payez en DZD — l'argent est bloqué en séquestre",
+      "modelsEscrow3": "Demandez jusqu'à deux révisions gratuites",
+      "modelsEscrow4": "Validation automatique et remboursement si rien n'est livré",
+      "escrowCta": "Parcourir les créateurs"
+    },
+    "trust": {
+      "escrowTitle": "Protection séquestre",
+      "escrowBody": "L'argent de la marque est conservé par la plateforme et n'est libéré qu'une fois le travail validé — les deux parties sont protégées.",
+      "chatTitle": "Messagerie intégrée",
+      "chatBody": "Discutez des briefs, des délais et des révisions dans la plateforme — tout reste au même endroit.",
+      "samplesTitle": "Échantillons produits",
+      "samplesBody": "Les marques expédient leurs produits aux créateurs du programme, avec numéros de suivi — plus de colis perdus."
+    },
+    "cta": {
+      "title": "Prêt à grandir avec des créateurs algériens ?",
+      "subtitle": "Rejoignez {brands}+ marques et des centaines de créateurs qui construisent la future publicité DZ.",
+      "brandBtn": "Créer un compte gratuit",
+      "leaderboardBtn": "Voir le classement"
+    }
+  },
+  "howPage": {
+    "title": "Comment fonctionne DzVid ?",
+    "subtitle": "Tout ce qu'il faut savoir pour démarrer — que vous soyez une marque en quête de contenu UGC ou un créateur en quête de revenus.",
+    "forBrands": "Guide marque — du brief aux résultats",
+    "forCreators": "Guide créateur — de l'inscription aux gains",
+    "brandSteps": [
+      {
+        "title": "Publiez votre brief",
+        "description": "Décrivez votre produit, votre audience, le format et la durée des vidéos, et votre budget. Publier un brief prend 2 minutes, et vous pouvez aussi inviter des créateurs précis ou les recruter directement.",
+        "icon": "clipboard"
+      },
+      {
+        "title": "Recevez des propositions",
+        "description": "Parcourez les profils des créateurs candidats, leurs portfolios, notes et wilayas, puis choisissez l'offre qui correspond à votre budget et votre style.",
+        "icon": "messages"
+      },
+      {
+        "title": "Payez en toute sécurité",
+        "description": "Payez en dinar algérien avec votre carte Edahabia ou CIB. Le montant est bloqué en séquestre et n'est transféré au créateur qu'après votre validation.",
+        "icon": "card"
+      },
+      {
+        "title": "Recevez vos vidéos",
+        "description": "Examinez la vidéo avec un aperçu filigrané, demandez jusqu'à deux révisions gratuites si besoin, puis téléchargez la vidéo originale après validation.",
+        "icon": "download"
+      }
+    ],
+    "creatorSteps": [
+      {
+        "title": "Créez votre profil",
+        "description": "Ajoutez vos réalisations (portfolio), vos niches, les formats que vous maîtrisez et vos prix de base. Pas besoin d'une grande communauté — la qualité compte plus que les abonnés.",
+        "icon": "camera"
+      },
+      {
+        "title": "Rejoignez des programmes ou candidatez",
+        "description": "Rejoignez des programmes à la performance en un clic et gagnez une commission par vente confirmée, ou candidatez aux briefs à prix fixe avec votre propre tarif.",
+        "icon": "upload"
+      },
+      {
+        "title": "Produisez et livrez",
+        "description": "Une fois votre offre acceptée et la marque payée (et le produit reçu si expédition il y a), produisez la vidéo et livrez-la via la plateforme avant la deadline.",
+        "icon": "star"
+      },
+      {
+        "title": "Recevez vos gains",
+        "description": "Après validation de la marque — ou automatiquement après 5 jours — vos gains sont ajoutés à votre portefeuille. Demandez un versement vers CCP ou BaridiMob dès le minimum atteint.",
+        "icon": "wallet"
+      }
+    ],
+    "safety": {
+      "title": "La protection des deux parties — notre priorité",
+      "description": "Chaque transaction passe par un double système de protection qui garantit les droits de la marque comme ceux du créateur.",
+      "points": [
+        {
+          "title": "Séquestre",
+          "description": "L'argent de la marque est conservé par la plateforme et ne peut être reçu par le créateur qu'une fois le travail accompli."
+        },
+        {
+          "title": "Validation automatique après 5 jours",
+          "description": "Si la marque ne répond pas à la vidéo livrée sous 5 jours, la validation est automatique et les gains du créateur sont libérés."
+        },
+        {
+          "title": "Système de résolution des litiges",
+          "description": "En cas de désaccord, l'équipe examine les preuves (vidéos et conversations) et tranche en faveur de la partie légitime, ou partage équitablement."
+        }
+      ]
+    },
+    "ctaBrand": "Créer un compte marque",
+    "ctaCreator": "S'inscrire comme créateur"
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "updatedDate": "1er décembre 2025",
+    "updatedAt": "Dernière mise à jour : {date}",
+    "sections": [
+      {
+        "heading": "À propos de la plateforme",
+        "body": "DzVid est une place de marché UGC algérienne qui sert d'intermédiaire entre les marques (boutiques et applications) et les créateurs de contenu pour la production de courtes vidéos publicitaires, via des commandes à prix fixe et des programmes à la performance. La plateforme ne produit pas de contenu ; elle fournit les outils de contractualisation, de paiement sécurisé et d'évaluation."
+      },
+      {
+        "heading": "Comptes",
+        "body": "Les comptes sont disponibles pour les personnes et organisations situées en Algérie, à condition que les informations fournies soient véridiques. Les utilisateurs doivent avoir au moins 18 ans ou le consentement d'un tuteur légal. Un compte est personnel et ne peut pas être partagé. La plateforme se réserve le droit de suspendre tout compte enfreignant ces conditions."
+      },
+      {
+        "heading": "Responsabilités des marques",
+        "body": "La marque s'engage à fournir une description véridique du produit ou service, à respecter les droits de propriété intellectuelle des produits promus et à payer d'avance via la plateforme avant le début de la production. Une commande n'est active qu'après confirmation du paiement. Dans les programmes, la marque doit confirmer les ventes de manière véridique — les fausses ventes entraînent la suspension."
+      },
+      {
+        "heading": "Responsabilités des créateurs",
+        "body": "Le créateur s'engage à produire des vidéos originales (par lui-même ou son équipe déclarée) sans copier le travail d'autrui, et à livrer dans les délais convenus. Le contenu livré doit être original, exclusif à la commande et jamais publié auparavant. Dans les programmes, le code promo est personnel et ne doit pas être détourné."
+      },
+      {
+        "heading": "Paiements et protection",
+        "body": "Les montants des commandes sont payés via la passerelle Chargily Pay (cartes Edahabia et CIB) et conservés en séquestre. Les gains du créateur sont libérés après validation de la marque, ou automatiquement 5 jours après livraison sans réponse. La plateforme prélève une commission sur les gains du créateur et des frais de service sur la marque (les taux en vigueur sont affichés au paiement). Les recharges de programme sont conservées en séquestre et la commission n'est versée que sur les ventes confirmées. Les retraits se font vers CCP ou BaridiMob après vérification manuelle par l'équipe."
+      },
+      {
+        "heading": "Propriété intellectuelle et usage",
+        "body": "Une fois la commande terminée et intégralement payée, les droits d'usage de la vidéo publicitaire sont transférés à la marque pour ses canaux promotionnels (TikTok, Facebook, Instagram, etc.). Le créateur conserve le droit d'afficher le travail dans son portfolio, sauf si la marque l'a exclu avant la commande."
+      },
+      {
+        "heading": "Contenu interdit",
+        "body": "Tout contenu contraire au droit algérien ou aux bonnes mœurs est interdit : contenu trompeur, produits contrefaits, contenu diffamatoire ou discriminatoire, ou tout appel à la violence ou à la haine. La plateforme bloque ce contenu et le signale si nécessaire."
+      },
+      {
+        "heading": "Révisions et litiges",
+        "body": "Chaque commande inclut au maximum deux révisions gratuites dans le périmètre du brief initial. En cas de désaccord, les parties doivent d'abord tenter une résolution via la conversation, puis ouvrir un litige officiel sous 48 heures pour que l'équipe examine. Sa décision (en faveur de l'une des parties, ou partage) est définitive."
+      },
+      {
+        "heading": "Responsabilité de la plateforme",
+        "body": "La plateforme est fournie « telle quelle ». Elle n'est pas responsable de la qualité des produits promus ni des dommages indirects. Sa responsabilité maximale est limitée au montant de la commande concernée."
+      },
+      {
+        "heading": "Droit applicable",
+        "body": "Ces conditions sont régies par le droit algérien, y compris la loi 18-05 sur le commerce électronique. Les litiges relèvent des juridictions algériennes compétentes."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updatedDate": "1er décembre 2025",
+    "updatedAt": "Dernière mise à jour : {date}",
+    "sections": [
+      {
+        "heading": "Données collectées",
+        "body": "Nous collectons les informations fournies à l'inscription (nom, email, téléphone, wilaya), les données de votre profil professionnel (portfolio, niches, méthodes de retrait) et les données techniques d'utilisation nécessaires au service."
+      },
+      {
+        "heading": "Utilisation des données",
+        "body": "Vos données servent à créer votre compte, gérer vos commandes, programmes et paiements, vous contacter à leur sujet, vérifier l'identité des créateurs avant les retraits et améliorer le service."
+      },
+      {
+        "heading": "Paiements",
+        "body": "Les paiements sont traités par la passerelle agréée Chargily Pay ; nous ne stockons jamais vos numéros de carte. Les données de retrait (CCP / RIP) servent uniquement à transférer vos gains."
+      },
+      {
+        "heading": "Fichiers (vidéos)",
+        "body": "Les vidéos sont stockées dans un stockage cloud privé (Cloudflare R2) inaccessible publiquement, et servies via des liens signés temporaires. La vidéo originale n'est accessible qu'aux parties de la commande concernée, après validation."
+      },
+      {
+        "heading": "Partage avec des tiers",
+        "body": "Nous ne vendons ni ne partageons vos données à des fins commerciales, sauf avec : les prestataires nécessaires à l'exploitation (paiements, cloud, email) strictement dans ce but, ou sur réquisition judiciaire officielle des autorités compétentes."
+      },
+      {
+        "heading": "Cookies",
+        "body": "Nous utilisons des cookies essentiels pour maintenir votre session et vos préférences (langue et thème), ainsi que des cookies statistiques anonymes pour améliorer le service."
+      },
+      {
+        "heading": "Vos droits",
+        "body": "Vous pouvez corriger vos données ou supprimer votre compte à tout moment depuis les paramètres ou par écrit. Après suppression, nous conservons les données financières pendant la durée requise par la loi algérienne à des fins comptables."
+      },
+      {
+        "heading": "Contact",
+        "body": "Pour toute question de confidentialité, écrivez-nous via la page contact de la plateforme. Nous nous engageons à répondre dans un délai raisonnable et à traiter toute réclamation avec diligence."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Le lien semble incorrect ou la page a été déplacée. Vous pouvez retourner à l'accueil et continuer depuis là.",
+    "backHome": "Retour à l'accueil"
+  },
+  "form": {
+    "errors": {
+      "required": "Ce champ est obligatoire",
+      "email": "Entrez une adresse email valide",
+      "emailTaken": "Cet email est déjà enregistré",
+      "password": "Le mot de passe doit contenir au moins 8 caractères, avec lettres et chiffres",
+      "code": "Entrez le code à 6 chiffres",
+      "minLength": "Cette valeur est trop courte",
+      "number": "Entrez un nombre valide",
+      "positive": "Cette valeur doit être positive",
+      "max": "Cette valeur est trop longue",
+      "url": "Entrez un lien valide (https://…)",
+      "phone": "Entrez un numéro algérien valide (05/06/07 ou +213)",
+      "ccp": "Entrez un CCP valide (chiffres + clé à 2 chiffres)",
+      "rip": "Le RIP doit contenir exactement 20 chiffres",
+      "wilaya": "Sélectionnez une wilaya valide",
+      "passwordMatch": "Les mots de passe ne correspondent pas",
+      "invalid": "Saisie invalide",
+      "mustSignIn": "Veuillez d'abord vous connecter",
+      "forbidden": "Vous n'êtes pas autorisé à faire cette action",
+      "notFound": "Introuvable",
+      "serverError": "Une erreur est survenue — réessayez",
+      "tooManyAttempts": "Trop de tentatives — patientez un instant",
+      "invalidCredentials": "Email ou mot de passe incorrect",
+      "emailNotVerified": "Veuillez d'abord vérifier votre adresse email",
+      "accountSuspended": "Ce compte est suspendu — contactez le support",
+      "invalidCode": "Code invalide ou expiré",
+      "invalidResetLink": "Ce lien de réinitialisation est invalide ou expiré"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Bon retour !",
+      "subtitle": "Nouveau sur DzVid ?",
+      "createAccount": "Créez un compte",
+      "email": "Email",
+      "password": "Mot de passe",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "success": "Connecté — redirection…"
+    },
+    "register": {
+      "title": "Créez votre compte",
+      "subtitle": "Vous avez déjà un compte ?",
+      "haveAccount": "Se connecter",
+      "asCreator": "Je suis créateur",
+      "asBrand": "Je suis une marque",
+      "email": "Email",
+      "password": "Mot de passe",
+      "passwordHint": "Au moins 8 caractères, avec lettres et chiffres",
+      "submit": "Créer le compte",
+      "checkEmail": "Vérifiez votre boîte — nous avons envoyé un code"
+    },
+    "verify": {
+      "title": "Vérifiez votre email",
+      "codeLabel": "Code de vérification",
+      "sentTo": "Nous avons envoyé un code à 6 chiffres à {email}",
+      "submit": "Vérifier",
+      "resend": "Renvoyer le code",
+      "resendIn": "Renvoyer dans {seconds}s",
+      "changeEmail": "Utiliser un autre email",
+      "done": "Email vérifié — connectez-vous",
+      "resent": "Un nouveau code a été envoyé"
+    },
+    "forgot": {
+      "title": "Réinitialiser le mot de passe",
+      "email": "Email",
+      "submit": "Envoyer le lien",
+      "sentNotice": "Si un compte existe pour cet email, un lien a été envoyé. Vérifiez votre boîte.",
+      "backToLogin": "Retour à la connexion"
+    },
+    "reset": {
+      "title": "Choisissez un nouveau mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "passwordHint": "Au moins 8 caractères, avec lettres et chiffres",
+      "submit": "Enregistrer",
+      "done": "Mot de passe mis à jour — connectez-vous",
+      "backToLogin": "Retour à la connexion"
+    }
+  },
+  "onboarding": {
+    "creator": {
+      "title": "Configurez votre profil créateur",
+      "subtitle": "C'est ainsi que les marques vous découvrent — prenez une minute pour bien le remplir.",
+      "displayName": "Nom d'affichage",
+      "displayNamePlaceholder": "ex. Amina Créations",
+      "phone": "Numéro de téléphone",
+      "wilaya": "Wilaya",
+      "birthYear": "Année de naissance",
+      "languages": "Langues parlées face caméra",
+      "niches": "Vos niches",
+      "contentTypes": "Types de vidéos",
+      "basePrice": "Votre prix de base par vidéo (DA)",
+      "basePriceHint": "Les marques peuvent négocier — c'est votre point de départ",
+      "bio": "Bio",
+      "bioPlaceholder": "Présentez-vous aux marques : qui vous êtes, ce que vous faites le mieux…",
+      "bioHint": "600 caractères max",
+      "submit": "Enregistrer le profil",
+      "done": "Profil enregistré — bienvenue !",
+      "settingsTitle": "Paramètres du profil",
+      "settingsSubtitle": "Mettez à jour votre profil — le répertoire affiche vos dernières infos.",
+      "verified": "Votre profil est vérifié",
+      "verificationPending": "Vérification en cours — l'équipe examine les nouveaux profils"
+    },
+    "brand": {
+      "title": "Configurez votre profil marque",
+      "subtitle": "Les créateurs voient ceci quand vous publiez briefs et programmes.",
+      "companyName": "Nom de la marque / entreprise",
+      "companyNamePlaceholder": "ex. Yasmine Beauty",
+      "wilaya": "Wilaya",
+      "industry": "Secteur",
+      "website": "Site web",
+      "description": "À propos de votre marque",
+      "descriptionPlaceholder": "Que vendez-vous ? Qui est votre audience ?",
+      "descriptionHint": "800 caractères max",
+      "submit": "Enregistrer le profil",
+      "done": "Profil enregistré — bienvenue !",
+      "settingsTitle": "Paramètres de la marque",
+      "settingsSubtitle": "Mettez à jour votre profil marque.",
+      "verified": "Votre marque est vérifiée — vous pouvez publier et payer",
+      "verificationPending": "Vérification en cours — préparez vos briefs ; le paiement s'active après vérification"
+    }
+  },
+  "statuses": {
+    "order": {
+      "PENDING_PAYMENT": "En attente de paiement",
+      "FUNDED": "Financée",
+      "AWAITING_SHIPMENT": "En attente d'expédition",
+      "IN_PROGRESS": "En cours",
+      "SUBMITTED": "Livrée pour validation",
+      "REVISION_REQUESTED": "Révision demandée",
+      "APPROVED": "Validée",
+      "COMPLETED": "Terminée",
+      "CANCELLED": "Annulée",
+      "DISPUTED": "En litige"
+    },
+    "payment": {
+      "PENDING": "En attente",
+      "PAID": "Payée",
+      "FAILED": "Échouée",
+      "CANCELED": "Annulée",
+      "EXPIRED": "Expirée"
+    },
+    "payout": {
+      "REQUESTED": "Demandée",
+      "PROCESSING": "En traitement",
+      "PAID": "Payée",
+      "REJECTED": "Rejetée"
+    },
+    "program": {
+      "DRAFT": "Brouillon",
+      "OPEN": "Ouvert",
+      "PAUSED": "En pause",
+      "CLOSED": "Fermé"
+    },
+    "programVideo": {
+      "PENDING_REVIEW": "En attente d'avis",
+      "APPROVED": "Validée",
+      "REJECTED": "Rejetée"
+    },
+    "sample": {
+      "REQUESTED": "Demandé",
+      "SHIPPED": "Expédié",
+      "DELIVERED": "Livré",
+      "DECLINED": "Refusé"
+    },
+    "application": {
+      "PENDING": "En attente",
+      "ACCEPTED": "Acceptée",
+      "REJECTED": "Rejetée",
+      "WITHDRAWN": "Retirée"
+    },
+    "invitation": {
+      "PENDING": "En attente",
+      "ACCEPTED": "Acceptée",
+      "DECLINED": "Refusée"
+    },
+    "verification": {
+      "PENDING": "En attente d'avis",
+      "VERIFIED": "Vérifié",
+      "REJECTED": "Rejeté"
+    },
+    "submission": {
+      "PENDING_REVIEW": "En attente d'avis",
+      "REVISION_REQUESTED": "Révision demandée",
+      "APPROVED": "Validée"
+    },
+    "processing": {
+      "UPLOADED": "En file de traitement",
+      "PROCESSING": "Traitement",
+      "READY": "Prête",
+      "FAILED": "Échec du traitement"
+    },
+    "dispute": {
+      "OPEN": "Ouvert",
+      "RESOLVED_CREATOR": "Résolu pour le créateur",
+      "RESOLVED_BRAND": "Résolu pour la marque",
+      "RESOLVED_SPLIT": "Partage"
+    }
+  },
+  "creatorDashboard": {
+    "title": "Tableau de bord créateur",
+    "hello": "Salut {name} 👋",
+    "subtitle": "Voici ce qui se passe côté travail.",
+    "available": "Disponible au retrait",
+    "availableSub": "{pending} réservés pour les retraits en cours",
+    "activeOrders": "Commandes actives",
+    "completedCount": "{count} terminée(s)",
+    "programsJoined": "Programmes rejoints",
+    "rating": "Note",
+    "reviewsCount": "{count} avis",
+    "earningsChart": "Gains — 30 derniers jours",
+    "chartValue": "Gains",
+    "viewAll": "Tout voir",
+    "noOrders": "Aucune commande active pour le moment"
+  },
+  "brandDashboard": {
+    "title": "Tableau de bord marque",
+    "hello": "{name}",
+    "subtitle": "Votre machine créative en un coup d'œil.",
+    "totalSpent": "Total dépensé",
+    "openBriefs": "Briefs ouverts",
+    "activeOrders": "Commandes actives",
+    "programFunds": "Fonds des programmes",
+    "programsCount": "{count} programmes",
+    "spendChart": "Dépenses — 30 derniers jours",
+    "chartValue": "Dépensé",
+    "viewAll": "Tout voir",
+    "noOrders": "Aucune commande active pour le moment"
+  },
+  "creatorOrders": {
+    "title": "Mes commandes",
+    "empty": "Aucune commande",
+    "emptyHint": "Candidatez aux briefs ou rejoignez des programmes pour décrocher votre première commande.",
+    "browse": "Trouver du travail",
+    "perVideo": "vidéo"
+  },
+  "brandOrders": {
+    "title": "Commandes",
+    "empty": "Aucune commande",
+    "emptyHint": "Publiez un brief ou recrutez un créateur directement — les commandes s'affichent ici.",
+    "createBrief": "Publier un brief",
+    "perVideo": "vidéo"
+  },
+  "orders": {
+    "detail": {
+      "title": "Commande",
+      "withCreator": "avec {name}",
+      "withBrand": "par {name}",
+      "dueDate": "Échéance",
+      "amountsTitle": "Montants",
+      "subtotal": "Sous-total",
+      "brandFee": "Frais de service",
+      "total": "Total",
+      "creatorEarnings": "Gains du créateur",
+      "detailsTitle": "Détails",
+      "revisionsLeft": "{left} révision(s) restante(s)",
+      "shippingPending": "Produit à expédier",
+      "paymentsTitle": "Paiements",
+      "videosTitle": "Vidéos",
+      "noSubmissions": "Aucune vidéo livrée",
+      "timelineTitle": "Historique",
+      "reviewTitle": "Votre avis",
+      "disputeTitle": "Litige",
+      "openFullChat": "Ouvrir la conversation complète"
+    },
+    "actions": {
+      "pay": "Payer (Edahabia/CIB)",
+      "ship": "Marquer expédié",
+      "shipTitle": "Expédier le produit",
+      "shippingCompany": "Société de livraison",
+      "trackingNumber": "Numéro de suivi",
+      "confirmReceipt": "Produit reçu — commencer le travail",
+      "approve": "Valider & libérer le paiement",
+      "requestRevision": "Demander une révision",
+      "revisionTitle": "Demander une révision",
+      "revisionFeedback": "Que doit changer le créateur ?",
+      "revisionsLeft": "{left} révision(s) gratuite(s) restante(s)",
+      "dispute": "Ouvrir un litige",
+      "disputeTitle": "Ouvrir un litige",
+      "disputeReason": "Expliquez le problème — l'équipe examine vidéos et conversations",
+      "cancel": "Annuler la commande",
+      "cancelTitle": "Annuler cette commande ?",
+      "cancelNotice": "Si la commande était déjà financée, le montant vous sera remboursé par l'équipe.",
+      "cancelReason": "Motif",
+      "confirmCancel": "Oui, annuler",
+      "done": "C'est fait"
+    },
+    "submit": {
+      "title": "Livrez votre vidéo",
+      "revisionTitle": "Livrez la version corrigée",
+      "hint": "MP4 ou MOV, jusqu'à 500 Mo. La marque voit un aperçu filigrané avant validation.",
+      "pickVideo": "Choisir la vidéo",
+      "videoHint": "MP4/MOV · max 500 Mo",
+      "notePlaceholder": "Un mot pour la marque (optionnel)",
+      "submit": "Livrer la vidéo",
+      "submitted": "Vidéo livrée — la marque est notifiée"
+    },
+    "video": {
+      "processing": "Votre vidéo est en traitement…",
+      "unavailable": "Aperçu indisponible",
+      "watermarkNote": "Aperçu filigrané — l'original se débloque après validation"
+    },
+    "review": {
+      "title": "Notez ce créateur",
+      "stars": "{count} étoiles",
+      "commentPlaceholder": "Comment s'est passée la collaboration ? (optionnel)",
+      "submit": "Envoyer l'avis",
+      "done": "Merci pour l'avis !"
+    }
+  },
+  "creatorBriefs": {
+    "title": "Trouver du travail",
+    "detailTitle": "Brief",
+    "search": "Rechercher un brief…",
+    "searchBtn": "Rechercher",
+    "allNiches": "Tous",
+    "empty": "Aucun brief ouvert",
+    "emptyHint": "De nouveaux briefs sont publiés chaque semaine — ou rejoignez un programme pour gagner à la vente.",
+    "browsePrograms": "Voir les programmes",
+    "perVideo": "vidéo",
+    "shipsProduct": "Produit expédié",
+    "deadlineDays": "{days} jours de délai",
+    "productSection": "Le produit",
+    "deliverablesSection": "Ce qu'il faut livrer",
+    "applyTitle": "Candidatez avec votre offre",
+    "alreadyApplied": "Vous avez déjà candidaté à ce brief"
+  },
+  "briefs": {
+    "apply": {
+      "message": "Message à la marque",
+      "messagePlaceholder": "Présentez-vous et pourquoi ce brief est fait pour vous…",
+      "price": "Votre prix par vidéo (DA)",
+      "submit": "Envoyer la candidature",
+      "done": "Candidature envoyée !"
+    },
+    "form": {
+      "title": "Publier un brief",
+      "subtitle": "Décrivez votre produit et vos besoins — les créateurs candidatent avec leurs offres.",
+      "fieldTitle": "Titre du brief",
+      "titlePlaceholder": "ex. Vidéos UGC pour notre sérum visage",
+      "productName": "Nom du produit",
+      "productDescription": "Description du produit",
+      "deliverables": "Livrables",
+      "deliverablesPlaceholder": "Que doivent contenir les vidéos ? Hooks, CTA, à faire et à éviter…",
+      "videoCount": "Nombre de vidéos",
+      "duration": "Durée",
+      "aspectRatio": "Format",
+      "creatorGender": "Genre du créateur",
+      "anyGender": "Peu importe",
+      "languages": "Langues requises",
+      "niches": "Niches concernées",
+      "budget": "Budget par vidéo (DA)",
+      "budgetHint": "Minimum {min} DA par vidéo",
+      "deadline": "Délai de livraison (jours)",
+      "maxCreators": "Créateurs à recruter",
+      "productUrl": "Lien produit (optionnel)",
+      "shipsProduct": "Nous expédions le produit au créateur",
+      "submit": "Publier le brief",
+      "done": "Brief publié !"
+    },
+    "applicants": {
+      "accept": "Accepter & créer la commande",
+      "reject": "Refuser",
+      "accepted": "Créateur accepté — commande créée",
+      "rejected": "Candidature refusée",
+      "invite": "Inviter",
+      "inviteTitle": "Inviter {name}",
+      "inviteMessage": "Pourquoi devraient-ils rejoindre ce brief ?",
+      "invited": "Invitation envoyée"
+    }
+  },
+  "creatorApplications": {
+    "title": "Candidatures & invitations",
+    "invitationsTitle": "Invitations de marques",
+    "noInvitations": "Pas encore d'invitation — gardez votre portfolio à jour pour vous faire remarquer",
+    "deadlineDays": "{days} jours",
+    "applicationsTitle": "Mes candidatures",
+    "noApplications": "Vous n'avez candidaté à aucun brief",
+    "noApplicationsHint": "Parcourez les briefs ouverts et candidatez à votre tarif.",
+    "browse": "Trouver du travail",
+    "accept": "Accepter l'invitation",
+    "decline": "Refuser",
+    "accepted": "Invitation acceptée — commande créée",
+    "declined": "Invitation refusée"
+  },
+  "brandBriefs": {
+    "title": "Mes briefs",
+    "detailTitle": "Brief",
+    "create": "Nouveau brief",
+    "empty": "Aucun brief",
+    "emptyHint": "Publiez votre premier brief et laissez les créateurs candidater.",
+    "perVideo": "vidéo",
+    "applicantsCount": "{count} candidat(s)",
+    "status": {
+      "DRAFT": "Brouillon",
+      "OPEN": "Ouvert",
+      "CLOSED": "Fermé",
+      "ARCHIVED": "Archivé"
+    },
+    "applicants": "Candidatures",
+    "noApplicants": "Aucune candidature",
+    "noApplicantsHint": "Partagez votre brief, ou invitez des créateurs depuis la page créateurs."
+  },
+  "programs": {
+    "browseTitle": "Programmes créateurs",
+    "browseSubtitle": "Rejoignez les marques que vous aimez, recevez votre code promo et gagnez une commission sur chaque vente confirmée.",
+    "allNiches": "Tous",
+    "empty": "Aucun programme ouvert",
+    "emptyHint": "De nouveaux programmes sont lancés chaque semaine — revenez bientôt.",
+    "membersCount": "créateurs",
+    "perSale": "vente",
+    "perSaleAmount": "vente",
+    "detailTitle": "Programme",
+    "yourCode": "Votre code promo",
+    "commissionPerSale": "Vous gagnez par vente",
+    "membersLabel": "Créateurs",
+    "productsLabel": "Produits",
+    "productsTitle": "Produits",
+    "guidelinesTitle": "Directives de la marque",
+    "openMyProgram": "Ouvrir mon programme",
+    "brandsCannotJoin": "Cette page est pour les créateurs — les marques gèrent leurs programmes depuis leur tableau de bord",
+    "joinToEarn": "Inscrivez-vous comme créateur pour rejoindre",
+    "offersSamples": "Cette marque expédie des échantillons à ses créateurs",
+    "join": {
+      "join": "Rejoindre & obtenir mon code",
+      "joined": "Bienvenue ! Votre code promo est prêt"
+    },
+    "submit": {
+      "pickVideo": "Téléverser la vidéo",
+      "videoHint": "MP4/MOV · max 500 Mo",
+      "submit": "Soumettre la vidéo",
+      "submitted": "Vidéo soumise — la marque va l'examiner"
+    },
+    "review": {
+      "approve": "Valider",
+      "reject": "Refuser avec feedback",
+      "feedback": "Feedback pour le créateur",
+      "feedbackPlaceholder": "Qu'est-ce qui doit être amélioré ?",
+      "confirmReject": "Envoyer le refus",
+      "approved": "Vidéo validée",
+      "rejected": "Vidéo refusée avec feedback",
+      "cancel": "Annuler"
+    },
+    "sales": {
+      "promoCode": "Code promo",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "saleAmount": "Montant de la vente (DA)",
+      "note": "Note (optionnel)",
+      "commissionPreview": "Commission à payer : {amount} DA",
+      "confirm": "Confirmer & payer la commission",
+      "confirmed": "Vente confirmée — commission de {amount} DA"
+    },
+    "topup": {
+      "amount": "Montant (DA)",
+      "hint": "Les fonds sont en séquestre et ne servent qu'à payer les commissions.",
+      "topup": "Recharger (Edahabia/CIB)"
+    },
+    "samples": {
+      "request": "Demander un échantillon",
+      "requestTitle": "Demander un échantillon produit",
+      "fullName": "Nom complet",
+      "phone": "Téléphone",
+      "wilaya": "Wilaya",
+      "address": "Adresse de livraison (commune, rue…)",
+      "requested": "Demande envoyée à la marque",
+      "markShipped": "Marquer expédié",
+      "markDelivered": "Marquer livré",
+      "decline": "Refuser",
+      "tracking": "Numéro de suivi",
+      "updated": "Statut mis à jour"
+    },
+    "form": {
+      "title": "Créer un programme créateurs",
+      "subtitle": "UGC à la performance : les créateurs rejoignent, tournent, et gagnent une commission sur les ventes que vous confirmez.",
+      "fieldTitle": "Titre du programme",
+      "titlePlaceholder": "ex. Yasmine Beauty — programme créateurs",
+      "niche": "Niche",
+      "description": "Décrivez votre marque et l'esprit du programme",
+      "descriptionPlaceholder": "Qui vous êtes, ce que les créateurs vont aimer…",
+      "guidelines": "Directives vidéo",
+      "guidelinesPlaceholder": "Style, hooks à utiliser, à faire et à éviter, où les vidéos tourneront…",
+      "commissionTitle": "Règles de commission",
+      "commissionType": "Type de commission",
+      "flatPerSale": "Montant fixe par vente",
+      "percentPerSale": "Pourcentage de la vente",
+      "amountPerSale": "Montant par vente (DA)",
+      "percentValue": "Pourcentage (%)",
+      "flatHint": "Versé pour chaque vente confirmée avec le code du créateur",
+      "percentHint": "Du montant de la commande confirmée avec le code",
+      "productsTitle": "Produits du programme",
+      "addProduct": "Ajouter un produit",
+      "productName": "Nom du produit",
+      "productDescription": "Description courte (optionnel)",
+      "productPrice": "Prix (DA)",
+      "removeProduct": "Retirer",
+      "offersSamples": "Nous expédions des échantillons aux créateurs",
+      "submit": "Créer le programme",
+      "done": "Programme créé !"
+    }
+  },
+  "creatorPrograms": {
+    "title": "Mes programmes",
+    "detailTitle": "Mon programme",
+    "browse": "Voir les programmes",
+    "code": "Code",
+    "perSale": "vente",
+    "perSaleAmount": "vente",
+    "yourCode": "Votre code promo",
+    "submitVideo": "Soumettre une vidéo",
+    "myVideos": "Mes vidéos",
+    "noVideos": "Pas encore de vidéo — soumettez la première !",
+    "samples": "Mes demandes d'échantillons",
+    "mySales": "Ventes confirmées",
+    "noSales": "Pas encore de vente confirmée — mettez votre code en avant dans vos vidéos !",
+    "sale": "Vente",
+    "products": "Produits du programme",
+    "programChat": "Groupe du programme",
+    "empty": "Vous n'avez rejoint aucun programme",
+    "emptyHint": "Rejoignez un programme et gagnez une commission par vente."
+  },
+  "brandPrograms": {
+    "title": "Programmes",
+    "manageTitle": "Gérer le programme",
+    "create": "Nouveau programme",
+    "empty": "Aucun programme",
+    "emptyHint": "Lancez votre premier programme — les créateurs rejoignent et gagnent par vente confirmée.",
+    "members": "créateurs",
+    "sales": "ventes",
+    "perSale": "vente",
+    "available": "disponibles",
+    "open": "Ouvrir",
+    "paused": "Mettre en pause",
+    "closed": "Fermer",
+    "statusUpdated": "Statut mis à jour",
+    "availableFunds": "Fonds disponibles",
+    "salesCount": "Ventes confirmées",
+    "deposited": "Recharges totales",
+    "topupTitle": "Recharger le programme",
+    "confirmSaleTitle": "Confirmer une vente",
+    "membersTitle": "Membres & codes promo",
+    "videosTitle": "Vidéos soumises",
+    "noVideos": "Aucune vidéo soumise",
+    "salesHistory": "Historique des ventes",
+    "noSales": "Aucune vente confirmée",
+    "samplesTitle": "Demandes d'échantillons",
+    "noSamples": "Aucune demande",
+    "platformFee": "commission plateforme {percent}%",
+    "lastTopup": "Dernière recharge"
+  },
+  "leaderboard": {
+    "title": "Top créateurs",
+    "subtitle": "Classés par ventes de programme confirmées — en direct.",
+    "salesCount": "ventes",
+    "empty": "Pas encore de vente confirmée — soyez le premier !"
+  },
+  "creatorsDirectory": {
+    "title": "Trouvez votre créateur",
+    "subtitle": "Des créateurs vérifiés de chaque wilaya, pour chaque niche.",
+    "search": "Rechercher un créateur…",
+    "searchBtn": "Rechercher",
+    "allNiches": "Tous",
+    "empty": "Aucun créateur trouvé",
+    "emptyHint": "Essayez d'autres filtres — de nouveaux créateurs arrivent chaque semaine.",
+    "ordersDone": "commandes",
+    "detailTitle": "Profil créateur",
+    "startingFrom": "à partir de / vidéo",
+    "workWithHer": "Travailler avec ce créateur",
+    "portfolio": "Portfolio",
+    "noPortfolio": "Pas encore de vidéos",
+    "reviews": "Avis",
+    "noReviews": "Pas encore d'avis"
+  },
+  "brandCreators": {
+    "title": "Créateurs",
+    "search": "Rechercher…",
+    "searchBtn": "Rechercher",
+    "allNiches": "Tous",
+    "empty": "Aucun créateur trouvé",
+    "emptyHint": "Essayez d'autres filtres.",
+    "ordersDone": "commandes",
+    "detailTitle": "Créateur",
+    "perVideo": "vidéo",
+    "portfolio": "Portfolio",
+    "noPortfolio": "Pas encore de vidéos",
+    "reviews": "Avis",
+    "noReviews": "Pas encore d'avis",
+    "inviteToBrief": "Inviter à un brief"
+  },
+  "directHire": {
+    "hire": "Recruter directement",
+    "title": "Recruter ce créateur",
+    "orderTitle": "Titre de la commande",
+    "requirements": "Exigences",
+    "videoCount": "Vidéos",
+    "pricePerVideo": "Prix par vidéo (DA)",
+    "deadlineDays": "Délai (jours)",
+    "shipsProduct": "Nous expédions le produit",
+    "create": "Créer la commande",
+    "created": "Commande créée — payez pour la lancer"
+  },
+  "wallet": {
+    "title": "Mon portefeuille",
+    "available": "Disponible au retrait",
+    "reserved": "Réservé (retraits)",
+    "totalEarned": "Total gagné",
+    "history": "Historique des retraits",
+    "noPayouts": "Aucune demande de retrait",
+    "requestTitle": "Demander un retrait",
+    "amount": "Montant (DA)",
+    "minPayoutNote": "Minimum {amount} DA par demande",
+    "method": "Méthode de retrait",
+    "addMethodFirst": "Ajoutez une méthode (CCP ou BaridiMob) pour retirer vos gains",
+    "request": "Demander le retrait",
+    "requested": "Retrait demandé — l'équipe traite sous quelques jours ouvrés",
+    "methods": "Méthodes de retrait",
+    "addMethod": "Ajouter",
+    "methodType": "Type",
+    "holderName": "Nom complet du titulaire",
+    "ccpNumber": "Numéro CCP",
+    "ccpKey": "Clé CCP",
+    "rip": "RIP (20 chiffres)",
+    "setAsDefault": "Définir par défaut",
+    "methodAdded": "Méthode ajoutée",
+    "methodDeleted": "Méthode supprimée",
+    "default": "Par défaut",
+    "deleteMethod": "Supprimer",
+    "noMethods": "Aucune méthode"
+  },
+  "portfolio": {
+    "title": "Mon portfolio",
+    "addTitle": "Ajouter une réalisation",
+    "pickVideo": "Choisir une vidéo",
+    "videoHint": "MP4/MOV · max 500 Mo",
+    "titlePlaceholder": "Titre (optionnel)",
+    "save": "Ajouter au portfolio",
+    "added": "Ajouté à votre portfolio",
+    "empty": "Votre portfolio est vide",
+    "emptyHint": "Ajoutez 3 à 6 de vos meilleures vidéos — les marques décident sur ce qu'elles voient.",
+    "untitled": "Sans titre"
+  },
+  "payments": {
+    "successTitle": "Paiement",
+    "failureTitle": "Paiement échoué",
+    "paidTitle": "Paiement confirmé !",
+    "paidBody": "La commande {code} est financée ({amount}). Le créateur a été notifié et peut commencer.",
+    "confirmingTitle": "Confirmation du paiement…",
+    "confirmingBody": "Nous attendons la confirmation de la passerelle. Cette page se met à jour automatiquement.",
+    "confirmed": "Paiement confirmé !",
+    "viewOrder": "Voir la commande",
+    "toDashboard": "Retour au tableau de bord",
+    "failedTitle": "Paiement non abouti",
+    "failedBody": "La commande {code} ({amount}) n'a pas été payée. Rien n'a été débité — réessayez quand vous voulez.",
+    "retryPayment": "Retour à la commande"
+  },
+  "chat": {
+    "listTitle": "Messages",
+    "threadTitle": "Conversation",
+    "empty": "Aucune conversation",
+    "emptyHint": "Les conversations démarrent quand vous candidatez, êtes recruté ou rejoignez un programme.",
+    "orderChat": "Conversation de commande",
+    "noMessages": "Aucun message — dites bonjour !",
+    "backToList": "Tous les messages",
+    "safetyBanner": "Gardez les paiements sur DzVid pour rester protégé — ne payez jamais hors plateforme.",
+    "withPartner": "Message rapide",
+    "messagePlaceholder": "Écrire un message…",
+    "send": "Envoyer",
+    "types": {
+      "APPLICATION": "Candidature",
+      "ORDER": "Commande",
+      "INVITATION": "Invitation",
+      "PROGRAM": "Programme"
+    }
+  },
+  "notificationsPage": {
+    "title": "Notifications",
+    "empty": "Aucune notification",
+    "emptyHint": "Mises à jour de commandes, gains et actualités de programmes s'afficheront ici.",
+    "markAllRead": "Tout marquer lu"
+  },
+  "uploads": {
+    "uploading": "Téléversement…",
+    "uploadDone": "Téléversement terminé",
+    "uploadFailed": "Échec du téléversement — réessayez",
+    "errors": {
+      "videoInvalid": "Vidéo invalide — MP4 ou MOV, max 500 Mo",
+      "imageInvalid": "Image invalide — JPG/PNG/WebP, max 5 Mo",
+      "attachmentInvalid": "Type ou taille de fichier invalide",
+      "notUploaded": "Le fichier n'a pas fini de se téléverser"
+    }
+  },
+  "notifications": {
+    "orderFunded": {
+      "title": "Commande financée 🎉",
+      "body": "La commande {code} est payée et sécurisée ({amount} pour vous). Vous pouvez commencer."
+    },
+    "paymentConfirmed": {
+      "title": "Paiement confirmé",
+      "body": "Votre paiement pour la commande {code} a été confirmé."
+    },
+    "orderShipped": {
+      "title": "Produit expédié",
+      "body": "La marque a expédié le produit de la commande {code} via {company} (suivi : {tracking})."
+    },
+    "orderStarted": {
+      "title": "Le créateur a commencé",
+      "body": "Le créateur travaille sur la commande {code}."
+    },
+    "orderSubmitted": {
+      "title": "Vidéo livrée (v{version})",
+      "body": "Commande {code} : le créateur a livré la version {version}. Validez ou demandez une révision."
+    },
+    "orderRevision": {
+      "title": "Révision demandée",
+      "body": "Commande {code} : la marque demande une révision. Consultez le feedback et relivrez."
+    },
+    "orderApproved": {
+      "title": "Vidéo validée 🎉",
+      "body": "Commande {code} : votre vidéo est validée ! Les gains sont en cours de libération."
+    },
+    "orderCompleted": {
+      "title": "Gains libérés 💸",
+      "body": "La commande {code} est terminée — {amount} ajoutés à votre portefeuille."
+    },
+    "orderCompletedBrand": {
+      "title": "Commande terminée",
+      "body": "La commande {code} est terminée. Vous pouvez télécharger la vidéo originale."
+    },
+    "orderAutoApproved": {
+      "title": "Validation automatique",
+      "body": "La commande {code} a été validée automatiquement après le délai. {amount} ajoutés à votre portefeuille."
+    },
+    "orderCancelledBrand": {
+      "title": "Commande annulée",
+      "body": "La commande {code} a été annulée ({reason}). Le montant payé sera remboursé."
+    },
+    "orderCancelledCreator": {
+      "title": "Commande annulée",
+      "body": "La commande {code} a été annulée ({reason})."
+    },
+    "orderDisputed": {
+      "title": "Litige ouvert",
+      "body": "La commande {code} est en cours d'examen par l'équipe. Les fonds restent en séquestre jusqu'à la résolution."
+    },
+    "disputeResolved": {
+      "title": "Litige résolu",
+      "body": "Commande {code} : le litige est résolu. {amount} crédités sur votre solde."
+    },
+    "disputeResolvedBrand": {
+      "title": "Litige résolu",
+      "body": "Commande {code} : le litige a été tranché par l'équipe."
+    },
+    "applicationReceived": {
+      "title": "Nouvelle candidature",
+      "body": "{creator} a candidaté à votre brief « {title} »."
+    },
+    "applicationAccepted": {
+      "title": "Vous êtes retenu ! 🎉",
+      "body": "Votre candidature pour « {title} » est acceptée. La commande {code} ({amount}) attend le paiement de la marque."
+    },
+    "applicationRejected": {
+      "title": "Candidature non retenue",
+      "body": "Votre candidature pour « {title} » n'a pas été retenue cette fois. Continuez !"
+    },
+    "invitationReceived": {
+      "title": "Invitation d'une marque ✨",
+      "body": "{brand} vous invite à travailler sur « {title} ». Jetez-y un œil !"
+    },
+    "invitationDeclined": {
+      "title": "Invitation refusée",
+      "body": "{creator} a refusé votre invitation pour « {title} »."
+    },
+    "invitationAccepted": {
+      "title": "Invitation acceptée",
+      "body": "{creator} a accepté votre invitation pour « {title} ». Payez pour lancer la commande."
+    },
+    "programJoined": {
+      "title": "Nouveau créateur",
+      "body": "{creator} a rejoint votre programme « {title} »."
+    },
+    "programVideoSubmitted": {
+      "title": "Nouvelle vidéo",
+      "body": "Un créateur a soumis une vidéo pour « {title} ». Examinez-la."
+    },
+    "programVideoApproved": {
+      "title": "Vidéo validée ✅",
+      "body": "Votre vidéo pour « {title} » a été validée par la marque."
+    },
+    "programVideoRejected": {
+      "title": "Vidéo refusée",
+      "body": "Votre vidéo pour « {title} » a été refusée — consultez le feedback et réessayez."
+    },
+    "programSaleConfirmed": {
+      "title": "Vous avez gagné {amount} 🤑",
+      "body": "Une vente avec votre code {code} a été confirmée sur « {title} ». {amount} ajoutés à votre portefeuille."
+    },
+    "sampleRequested": {
+      "title": "Demande d'échantillon",
+      "body": "{creator} demande un échantillon pour « {title} »."
+    },
+    "sampleShipped": {
+      "title": "Échantillon expédié",
+      "body": "Votre échantillon pour « {title} » a été expédié (suivi : {tracking})."
+    },
+    "payoutPaid": {
+      "title": "Retrait envoyé 💸",
+      "body": "Votre retrait de {amount} a été transféré (réf : {reference}). Arrivée sous quelques jours ouvrés."
+    },
+    "payoutRejected": {
+      "title": "Retrait rejeté",
+      "body": "Votre demande de retrait de {amount} a été rejetée. Contactez le support."
+    },
+    "accountVerified": {
+      "title": "Compte vérifié ✅",
+      "body": "Votre profil est vérifié — vous êtes visible dans le répertoire et pouvez recevoir des paiements."
+    },
+    "accountRejected": {
+      "title": "Vérification refusée",
+      "body": "Votre profil n'a pas été vérifié{reason}"
+    }
+  },
+  "admin": {
+    "overview": "Vue d'ensemble",
+    "usersLabel": "Utilisateurs",
+    "creators": "créateurs",
+    "brands": "marques",
+    "pendingWork": "Travail en attente",
+    "payoutsLabel": "retraits",
+    "disputesLabel": "litiges",
+    "verifications": "vérifications",
+    "platformRevenue": "Revenus plateforme",
+    "escrowHeld": "En séquestre",
+    "revenueChart": "Revenus plateforme — 30 jours",
+    "gmvChart": "Volume payé — 30 jours",
+    "ordersByStatus": "Commandes par statut",
+    "quickLinks": "Accès rapides",
+    "ordersLabel": "commandes",
+    "dinar": "DA",
+    "users": {
+      "title": "Utilisateurs & vérification",
+      "creatorsTitle": "Créateurs",
+      "brandsTitle": "Marques",
+      "joined": "inscrit",
+      "verify": "Vérifier",
+      "reject": "Refuser",
+      "rejectTitle": "Refuser la vérification",
+      "rejectReason": "Motif (envoyé à l'utilisateur)",
+      "confirmReject": "Confirmer le refus",
+      "verified": "Profil vérifié",
+      "rejected": "Profil refusé",
+      "suspend": "Suspendre",
+      "activate": "Réactiver",
+      "suspended": "Utilisateur suspendu",
+      "activated": "Utilisateur réactivé"
+    },
+    "payouts": {
+      "title": "Demandes de retrait",
+      "creator": "Créateur",
+      "amount": "Montant",
+      "method": "Méthode",
+      "requested": "Demandée",
+      "status": "Statut",
+      "actions": "Actions",
+      "process": "Traiter",
+      "processTitle": "Traiter le retrait",
+      "reference": "Référence du virement (CCP/Banque)",
+      "note": "Note interne",
+      "markPaid": "Marquer payé",
+      "markRejected": "Rejeter",
+      "paid": "Retrait marqué payé",
+      "rejected": "Retrait rejeté"
+    },
+    "disputes": {
+      "title": "Litiges",
+      "empty": "Aucun litige — des temps calmes 😌",
+      "openedBy": "ouvert par {email}",
+      "resolve": "Trancher",
+      "resolveTitle": "Résoudre le litige",
+      "forCreator": "Pour le créateur",
+      "forBrand": "Pour la marque",
+      "split": "Partage",
+      "creatorShare": "Part du créateur (DA)",
+      "note": "Note de décision",
+      "confirm": "Confirmer",
+      "resolved": "Litige résolu"
+    },
+    "orders": {
+      "title": "Commandes",
+      "code": "Code",
+      "titleCol": "Titre",
+      "parties": "Marque × Créateur",
+      "total": "Total",
+      "created": "Créée",
+      "status": "Statut"
+    },
+    "briefs": {
+      "title": "Briefs",
+      "brief": "Brief",
+      "brand": "Marque",
+      "stats": "Activité",
+      "apps": "candidatures",
+      "orders": "commandes",
+      "created": "Créé",
+      "status": {
+        "DRAFT": "Brouillon",
+        "OPEN": "Ouvert",
+        "CLOSED": "Fermé",
+        "ARCHIVED": "Archivé"
+      }
+    },
+    "programs": {
+      "title": "Programmes",
+      "program": "Programme",
+      "brand": "Marque",
+      "stats": "Activité",
+      "deposited": "Recharges",
+      "available": "Disponible",
+      "sale": "vente",
+      "members": "créateurs",
+      "sales": "ventes",
+      "status": "Statut"
+    },
+    "ledger": {
+      "title": "Grand livre",
+      "exportCsv": "Exporter CSV",
+      "balanced": "Équilibré ✓ — la somme des écritures est {total}",
+      "unbalanced": "⚠ DÉSÉQUILIBRE — la somme est {total}, elle doit être 0",
+      "accounts": {
+        "BRAND_PAYMENTS": "Paiements marques",
+        "ESCROW": "Séquestre",
+        "CREATOR_BALANCE": "Soldes créateurs",
+        "PLATFORM_REVENUE": "Revenus plateforme",
+        "PAYOUTS": "Retraits",
+        "REFUNDS": "Remboursements"
+      },
+      "entries": "écritures",
+      "date": "Date",
+      "account": "Compte",
+      "amount": "Montant",
+      "description": "Description",
+      "context": "Contexte"
+    },
+    "settings": {
+      "title": "Paramètres de la plateforme",
+      "subtitle": "Les taux s'appliquent uniquement aux NOUVELLES commandes et programmes — les anciens gardent leurs valeurs figées.",
+      "brandFeePercent": "Frais de service marque (%)",
+      "brandFeeHint": "Ajoutés au prix de la vidéo",
+      "creatorCommissionPercent": "Commission commandes (%)",
+      "creatorCommissionHint": "Déduite des gains du créateur sur les commandes",
+      "programCommissionPercent": "Commission programmes (%)",
+      "programCommissionHint": "Part plateforme sur les commissions de programme",
+      "minPayout": "Retrait minimum (DA)",
+      "minPayoutHint": "Montant minimum que les créateurs peuvent retirer",
+      "autoApproveDays": "Validation auto (jours)",
+      "autoApproveDaysHint": "Les commandes livrées se valident seules après ce délai",
+      "minBudgetPerVideo": "Budget minimum par vidéo (DA)",
+      "minBudgetHint": "Prix minimum des briefs et commandes directes",
+      "save": "Enregistrer",
+      "saved": "Paramètres enregistrés"
+    },
+    "audit": {
+      "title": "Journal d'audit",
+      "date": "Date",
+      "actor": "Admin",
+      "action": "Action",
+      "entity": "Entité"
+    }
+  },
+  "adminErrors": {
+    "reasonRequired": "Un motif est requis pour un refus",
+    "alreadyProcessed": "Déjà traité",
+    "notOpen": "Ce litige n'est pas ouvert",
+    "shareRequired": "Saisissez la part du créateur pour un partage",
+    "cannotSuspendSelf": "Vous ne pouvez pas suspendre votre propre compte",
+    "cannotSuspendAdmin": "Les comptes admin ne peuvent pas être suspendus"
+  }
+}

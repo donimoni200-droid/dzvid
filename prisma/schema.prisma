@@ -1,0 +1,860 @@
+// DzVid — full database schema.
+// Money is ALWAYS stored as integers in DZD (Int). Never floats.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum Role {
+  CREATOR
+  BRAND
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum CreatorLanguage {
+  DARIJA
+  ARABIC
+  FRENCH
+  KABYLE
+  ENGLISH
+}
+
+enum Niche {
+  BEAUTY
+  FASHION
+  HOME
+  TECH
+  FOOD
+  HEALTH
+  KIDS
+  SPORT
+  CARS
+  EDUCATION
+  APPS
+  OTHER
+}
+
+enum ContentType {
+  TALKING_HEAD
+  UNBOXING
+  VOICEOVER
+  TUTORIAL
+  TESTIMONIAL
+  SKIT
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum BriefStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  ARCHIVED
+}
+
+enum AspectRatio {
+  VERTICAL_9_16
+  SQUARE_1_1
+  HORIZONTAL_16_9
+}
+
+enum CreatorGenderPreference {
+  ANY
+  MALE
+  FEMALE
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  FUNDED
+  AWAITING_SHIPMENT
+  IN_PROGRESS
+  SUBMITTED
+  REVISION_REQUESTED
+  APPROVED
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum PaymentProvider {
+  CHARGILY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELED
+  EXPIRED
+}
+
+enum PaymentMethod {
+  EDAHABIA
+  CIB
+}
+
+enum SubmissionStatus {
+  PENDING_REVIEW
+  REVISION_REQUESTED
+  APPROVED
+}
+
+enum ProcessingStatus {
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum ConversationType {
+  APPLICATION
+  ORDER
+  INVITATION
+  PROGRAM
+}
+
+enum LedgerAccount {
+  BRAND_PAYMENTS
+  ESCROW
+  CREATOR_BALANCE
+  PLATFORM_REVENUE
+  PAYOUTS
+  REFUNDS
+}
+
+enum PayoutStatus {
+  REQUESTED
+  PROCESSING
+  PAID
+  REJECTED
+}
+
+enum PayoutMethodType {
+  CCP
+  BARIDIMOB_RIP
+}
+
+enum DisputeStatus {
+  OPEN
+  RESOLVED_CREATOR
+  RESOLVED_BRAND
+  RESOLVED_SPLIT
+}
+
+enum ProgramStatus {
+  DRAFT
+  OPEN
+  PAUSED
+  CLOSED
+}
+
+enum ProgramCommissionType {
+  FLAT_PER_SALE
+  PERCENT_OF_PRODUCT
+}
+
+enum ProgramVideoStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum SampleRequestStatus {
+  REQUESTED
+  SHIPPED
+  DELIVERED
+  DECLINED
+}
+
+// ─── Users & auth ────────────────────────────────────────────────────────────
+
+model User {
+  id              String     @id @default(cuid())
+  email           String     @unique
+  passwordHash    String
+  role            Role
+  emailVerifiedAt DateTime?
+  phone           String?
+  locale          String     @default("ar")
+  status          UserStatus @default(ACTIVE)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  creatorProfile           CreatorProfile?
+  brandProfile             BrandProfile?
+  emailVerificationCodes   EmailVerificationCode[]
+  passwordResetTokens      PasswordResetToken[]
+  orderStatusHistory      OrderStatusHistory[]
+  messages                 Message[]
+  conversationParticipants ConversationParticipant[]
+  notifications            Notification[]
+  payoutRequestsProcessed  PayoutRequest[]       @relation("ProcessedPayouts")
+  disputesOpened           Dispute[]             @relation("DisputeOpener")
+  programSalesConfirmed   ProgramSale[]        @relation("ProgramSalesConfirmed")
+  auditLogs                AuditLog[]
+
+  @@index([role, status])
+}
+
+model EmailVerificationCode {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+// ─── Geography (all 58 Algerian wilayas, seeded) ─────────────────────────────
+
+model Wilaya {
+  id     Int    @id
+  nameAr String
+  nameFr String
+
+  creators       CreatorProfile[]
+  brands         BrandProfile[]
+  sampleRequests SampleRequest[]
+}
+
+// ─── Creator profiles ───────────────────────────────────────────────────────
+
+model CreatorProfile {
+  id                 String             @id @default(cuid())
+  userId             String             @unique
+  displayName        String
+  avatarKey          String?
+  bio                String?
+  gender             Gender?
+  birthYear          Int?
+  wilayaId           Int
+  languages          CreatorLanguage[]  @default([])
+  niches             Niche[]            @default([])
+  contentTypes       ContentType[]      @default([])
+  basePrice          Int                @default(0)
+  instagramUrl       String?
+  tiktokUrl          String?
+  verificationStatus VerificationStatus @default(PENDING)
+  rejectionReason    String?
+  ratingAvg          Float              @default(0)
+  ratingCount        Int                @default(0)
+  completedOrders    Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wilaya         Wilaya           @relation(fields: [wilayaId], references: [id])
+  portfolioItems PortfolioItem[]
+  payoutMethods  PayoutMethod[]
+  applications   Application[]
+  invitations    Invitation[]
+  orders         Order[]
+  reviewsReceived Review[]
+  ledgerEntries  LedgerEntry[]
+  payoutRequests PayoutRequest[]
+  programMembers ProgramMember[]
+  programVideos  ProgramVideo[]
+  programSales   ProgramSale[]
+  sampleRequests SampleRequest[]
+
+  @@index([verificationStatus, ratingAvg])
+  @@index([wilayaId])
+  @@index([basePrice])
+}
+
+model PortfolioItem {
+  id              String @id @default(cuid())
+  creatorProfileId String
+  videoKey        String
+  thumbnailKey    String?
+  title           String?
+  order           Int    @default(0)
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@index([creatorProfileId, order])
+}
+
+model PayoutMethod {
+  id              String          @id @default(cuid())
+  creatorProfileId String
+  type            PayoutMethodType
+  fullName        String
+  ccpNumber       String?
+  ccpKey          String?
+  rip             String?
+  isDefault       Boolean         @default(false)
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@index([creatorProfileId, isDefault])
+}
+
+// ─── Brand profiles ──────────────────────────────────────────────────────────
+
+model BrandProfile {
+  id                String            @id @default(cuid())
+  userId            String            @unique
+  companyName       String
+  logoKey           String?
+  website           String?
+  facebookUrl       String?
+  instagramUrl      String?
+  wilayaId          Int
+  industry          Niche?
+  description       String?
+  verificationStatus VerificationStatus @default(PENDING)
+  rejectionReason   String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wilaya  Wilaya   @relation(fields: [wilayaId], references: [id])
+  briefs  Brief[]
+  orders  Order[]
+  programs Program[]
+  reviews Review[]
+
+  @@index([verificationStatus])
+  @@index([wilayaId])
+}
+
+// ─── Briefs, applications, invitations ──────────────────────────────────────
+
+model Brief {
+  id                String   @id @default(cuid())
+  brandProfileId    String
+  title             String
+  productName       String
+  productDescription String
+  productUrl        String?
+  deliverables      String
+  videoCount        Int      @default(1)
+  durationSeconds   Int      @default(30)
+  aspectRatio       AspectRatio @default(VERTICAL_9_16)
+  languages         CreatorLanguage[] @default([])
+  niches            Niche[]  @default([])
+  creatorGender     CreatorGenderPreference @default(ANY)
+  wilayaIds         Int[]    @default([])
+  budgetPerVideo    Int
+  shipsProduct      Boolean  @default(false)
+  referenceLinks    String[] @default([])
+  deadlineDays      Int      @default(7)
+  maxCreators       Int      @default(1)
+  status            BriefStatus @default(DRAFT)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  brandProfile BrandProfile @relation(fields: [brandProfileId], references: [id], onDelete: Cascade)
+  applications Application[]
+  invitations  Invitation[]
+  orders       Order[]
+
+  @@index([status, createdAt])
+  @@index([brandProfileId, status])
+  @@index([budgetPerVideo])
+}
+
+model Application {
+  id               String           @id @default(cuid())
+  briefId          String
+  creatorProfileId String
+  message          String
+  proposedPrice    Int
+  status           ApplicationStatus @default(PENDING)
+  createdAt        DateTime         @default(now())
+
+  brief          Brief          @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  conversation   Conversation?
+
+  @@unique([briefId, creatorProfileId])
+  @@index([creatorProfileId, status])
+}
+
+model Invitation {
+  id               String           @id @default(cuid())
+  briefId          String
+  creatorProfileId String
+  message          String
+  status           InvitationStatus @default(PENDING)
+  createdAt        DateTime         @default(now())
+
+  brief          Brief          @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  conversation   Conversation?
+
+  @@unique([briefId, creatorProfileId])
+  @@index([creatorProfileId, status])
+}
+
+// ─── Orders ─────────────────────────────────────────────────────────────────
+
+model Order {
+  id                     String      @id @default(cuid())
+  code                   String      @unique
+  briefId                String?
+  brandProfileId         String
+  creatorProfileId       String
+  title                  String
+  requirements           String
+  videoCount             Int         @default(1)
+  pricePerVideo          Int
+  subtotal               Int
+  brandFee               Int
+  platformCommission     Int
+  creatorEarnings        Int
+  total                  Int
+  // Percent snapshot at creation time — later settings changes
+  // never affect existing orders (see src/server/money.ts).
+  brandFeePercent        Int         @default(5)
+  creatorCommissionPercent Int       @default(15)
+  status                 OrderStatus @default(PENDING_PAYMENT)
+  deadlineDays           Int        @default(7)
+  shippingCompany        String?
+  trackingNumber         String?
+  deliveryAddressNote    String?
+  dueAt                  DateTime?
+  submittedAt            DateTime?
+  approvedAt             DateTime?
+  autoApproveAt          DateTime?
+  revisionCount          Int         @default(0)
+  maxRevisions           Int         @default(2)
+  cancelReason           String?
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  brief          Brief?               @relation(fields: [briefId], references: [id])
+  brandProfile   BrandProfile         @relation(fields: [brandProfileId], references: [id])
+  creatorProfile CreatorProfile       @relation(fields: [creatorProfileId], references: [id])
+  statusHistory  OrderStatusHistory[]
+  payments       Payment[]
+  submissions    Submission[]
+  review         Review?
+  conversation   Conversation?
+  ledgerEntries  LedgerEntry[]
+  disputes       Dispute[]
+
+  @@index([brandProfileId, status])
+  @@index([creatorProfileId, status])
+  @@index([status, createdAt])
+}
+
+model OrderStatusHistory {
+  id          String      @id @default(cuid())
+  orderId     String
+  fromStatus  OrderStatus?
+  toStatus    OrderStatus
+  actorUserId String?
+  note        String?
+  createdAt   DateTime    @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user  User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([orderId, createdAt])
+}
+
+// ─── Payments (Chargily Pay) ─────────────────────────────────────────────────
+
+model Payment {
+  id                 String          @id @default(cuid())
+  orderId           String?
+  programId         String?
+  provider          PaymentProvider @default(CHARGILY)
+  providerCheckoutId String          @unique
+  amount            Int
+  status            PaymentStatus   @default(PENDING)
+  paymentMethod     PaymentMethod?
+  rawPayload        Json?
+  createdAt         DateTime        @default(now())
+  paidAt            DateTime?
+
+  order   Order?   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  program Program? @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, status])
+  @@index([programId, status])
+}
+
+// ─── Submissions ──────────────────────────────────────────────────────────────
+
+model Submission {
+  id              String           @id @default(cuid())
+  orderId         String
+  version         Int
+  videoKey        String
+  previewKey      String?
+  thumbnailKey    String?
+  note            String?
+  status          SubmissionStatus @default(PENDING_REVIEW)
+  feedback        String?
+  processingStatus ProcessingStatus @default(UPLOADED)
+  createdAt       DateTime         @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, version])
+  @@index([processingStatus])
+}
+
+// ─── Reviews ────────────────────────────────────────────────────────────────
+
+model Review {
+  id               String   @id @default(cuid())
+  orderId          String   @unique
+  brandProfileId   String
+  creatorProfileId String
+  rating           Int
+  comment          String?
+  createdAt        DateTime @default(now())
+
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  brandProfile   BrandProfile   @relation(fields: [brandProfileId], references: [id])
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id])
+
+  @@index([creatorProfileId, createdAt])
+}
+
+// ─── Chat ────────────────────────────────────────────────────────────────────
+
+model Conversation {
+  id            String           @id @default(cuid())
+  type          ConversationType
+  applicationId String?          @unique
+  orderId       String?          @unique
+  invitationId  String?          @unique
+  programId     String?          @unique
+  createdAt     DateTime         @default(now())
+
+  application  Application?             @relation(fields: [applicationId], references: [id])
+  order        Order?                  @relation(fields: [orderId], references: [id])
+  invitation   Invitation?             @relation(fields: [invitationId], references: [id])
+  program      Program?                @relation(fields: [programId], references: [id])
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@index([type, createdAt])
+}
+
+model ConversationParticipant {
+  conversationId String
+  userId         String
+  lastReadAt     DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId, lastReadAt])
+}
+
+model Message {
+  id              String   @id @default(cuid())
+  conversationId  String
+  senderUserId    String
+  body            String
+  attachmentKey   String?
+  createdAt       DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User          @relation(fields: [senderUserId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+// ─── Ledger (append-only, entries sum to 0 per movement) ─────────────────────
+
+model LedgerEntry {
+  id               String        @id @default(cuid())
+  account          LedgerAccount
+  creatorProfileId String?
+  orderId          String?
+  payoutRequestId  String?
+  programId        String?
+  amount           Int
+  description      String
+  createdAt        DateTime      @default(now())
+
+  creatorProfile CreatorProfile? @relation(fields: [creatorProfileId], references: [id])
+  order          Order?         @relation(fields: [orderId], references: [id])
+  payoutRequest  PayoutRequest? @relation(fields: [payoutRequestId], references: [id])
+  program        Program?       @relation(fields: [programId], references: [id])
+
+  @@index([account, createdAt])
+  @@index([creatorProfileId, account])
+  @@index([orderId])
+  @@index([programId])
+}
+
+// ─── Payouts ─────────────────────────────────────────────────────────────────
+
+model PayoutRequest {
+  id                   String       @id @default(cuid())
+  creatorProfileId     String
+  amount               Int
+  payoutMethodSnapshot Json
+  status               PayoutStatus @default(REQUESTED)
+  adminNote            String?
+  paymentReference    String?
+  requestedAt          DateTime     @default(now())
+  processedAt          DateTime?
+  processedByUserId    String?
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id])
+  processedBy    User?         @relation("ProcessedPayouts", fields: [processedByUserId], references: [id])
+  ledgerEntries  LedgerEntry[]
+
+  @@index([status, requestedAt])
+  @@index([creatorProfileId, requestedAt])
+}
+
+// ─── Disputes ────────────────────────────────────────────────────────────────
+
+model Dispute {
+  id             String        @id @default(cuid())
+  orderId        String
+  openedByUserId String
+  reason         String
+  status         DisputeStatus @default(OPEN)
+  resolutionNote String?
+  creatorShare   Int?
+  createdAt      DateTime      @default(now())
+  resolvedAt     DateTime?
+
+  order    Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  openedBy User  @relation("DisputeOpener", fields: [openedByUserId], references: [id])
+
+  @@index([status, createdAt])
+  @@index([orderId])
+}
+
+// ─── Notifications ───────────────────────────────────────────────────────────
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+// ─── Programs (Trybe-style performance creator programs) ────────────────────
+
+model Program {
+  id                         String               @id @default(cuid())
+  brandProfileId             String
+  title                      String
+  description                String
+  guidelines                 String
+  niche                      Niche?
+  commissionType             ProgramCommissionType
+  // FLAT_PER_SALE: DZD per confirmed sale. PERCENT_OF_PRODUCT: % of the sale amount.
+  commissionValue            Int
+  platformCommissionPercent  Int                  @default(10)
+  offersSamples              Boolean              @default(false)
+  status                     ProgramStatus        @default(DRAFT)
+  // Denormalized totals, always updated in the same transaction as the ledger.
+  depositedTotal             Int                  @default(0)
+  commissionsPaidTotal       Int                  @default(0)
+  refundsTotal               Int                  @default(0)
+  createdAt                  DateTime             @default(now())
+  updatedAt                  DateTime             @updatedAt
+
+  brandProfile   BrandProfile     @relation(fields: [brandProfileId], references: [id], onDelete: Cascade)
+  products       ProgramProduct[]
+  members        ProgramMember[]
+  videos         ProgramVideo[]
+  sales          ProgramSale[]
+  sampleRequests SampleRequest[]
+  payments       Payment[]
+  conversation   Conversation?
+  ledgerEntries  LedgerEntry[]
+
+  @@index([status, createdAt])
+  @@index([brandProfileId, status])
+}
+
+model ProgramProduct {
+  id          String  @id @default(cuid())
+  programId   String
+  name        String
+  price       Int
+  description String?
+
+  program Program        @relation(fields: [programId], references: [id], onDelete: Cascade)
+  sales   ProgramSale[]
+  sampleRequests SampleRequest[]
+
+  @@index([programId])
+}
+
+model ProgramMember {
+  id               String   @id @default(cuid())
+  programId        String
+  creatorProfileId String
+  promoCode        String   @unique
+  joinedAt         DateTime @default(now())
+
+  program        Program        @relation(fields: [programId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([programId, creatorProfileId])
+  @@index([creatorProfileId])
+}
+
+model ProgramVideo {
+  id               String             @id @default(cuid())
+  programId        String
+  creatorProfileId String
+  version          Int
+  videoKey         String
+  previewKey       String?
+  thumbnailKey     String?
+  status           ProgramVideoStatus @default(PENDING_REVIEW)
+  feedback         String?
+  processingStatus ProcessingStatus   @default(UPLOADED)
+  createdAt        DateTime           @default(now())
+
+  program        Program        @relation(fields: [programId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([programId, creatorProfileId, version])
+  @@index([programId, status])
+  @@index([creatorProfileId])
+  @@index([processingStatus])
+}
+
+model ProgramSale {
+  id                String    @id @default(cuid())
+  programId         String
+  creatorProfileId  String
+  productId         String?
+  quantity          Int       @default(1)
+  saleAmount        Int
+  commission        Int
+  platformFee       Int
+  creatorNet        Int
+  promoCode         String
+  note              String?
+  confirmedByUserId String?
+  createdAt         DateTime  @default(now())
+
+  program        Program         @relation(fields: [programId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile  @relation(fields: [creatorProfileId], references: [id])
+  product        ProgramProduct? @relation(fields: [productId], references: [id])
+  confirmedBy   User?           @relation("ProgramSalesConfirmed", fields: [confirmedByUserId], references: [id])
+
+  @@index([programId, createdAt])
+  @@index([creatorProfileId, createdAt])
+}
+
+model SampleRequest {
+  id               String             @id @default(cuid())
+  programId        String
+  creatorProfileId String
+  productId        String?
+  fullName         String
+  phone            String
+  wilayaId         Int
+  addressNote      String
+  status           SampleRequestStatus @default(REQUESTED)
+  trackingNumber   String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  program        Program         @relation(fields: [programId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile  @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  product        ProgramProduct? @relation(fields: [productId], references: [id])
+  wilaya         Wilaya         @relation(fields: [wilayaId], references: [id])
+
+  @@index([programId, status])
+  @@index([creatorProfileId])
+}
+
+// ─── Platform settings (single row, id="main") ───────────────────────────────
+
+model PlatformSetting {
+  id                      String @id @default("main")
+  brandFeePercent         Int    @default(5)
+  creatorCommissionPercent Int   @default(15)
+  programCommissionPercent Int   @default(10)
+  minPayout               Int    @default(2000)
+  autoApproveDays         Int    @default(5)
+  minBudgetPerVideo       Int    @default(3000)
+}
+
+// ─── Audit log (admin actions) ────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorUserId String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}
